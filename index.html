@@ -1,0 +1,65 @@
+<!-- STRUCTURE HTML DU DIRECTORY -->
+<div class="directory-layout">
+    
+    <!-- COLONNE DE GAUCHE : FILTRES -->
+    <aside class="directory-sidebar">
+        <h2>Directory</h2>
+        
+        <div class="filter-group">
+            <label for="celeb-name">Nom</label>
+            <input type="text" id="celeb-name" placeholder="Nom de la célébrité">
+        </div>
+
+        <div class="filter-group">
+            <label>Genre :</label>
+            <div class="checkbox-grid-col" style="flex-direction: row; flex-wrap: wrap; gap: 10px 15px;">
+                <label><input type="checkbox" name="gender" value="homme" checkbox> Homme</label>
+                <label><input type="checkbox" name="gender" value="femme" checkbox> Femme</label>
+                <label><input type="checkbox" name="gender" value="non-binaire" checkbox> Non binaire</label>
+                <label><input type="checkbox" name="gender" value="transgenre" checkbox> Transgenre</label>
+                
+            </div>
+        </div>
+
+
+        <!-- REMPLACEMENT DE L'ÂGE PAR LES ANNÉES DE NAISSANCE -->
+        <div class="filter-group">
+            <label>Années (Génération / Naissance) :</label>
+            <div class="checkbox-grid-col">
+            <label><input type="checkbox" name="years" value="1970s" checkbox> Années 80</label>
+                <label><input type="checkbox" name="years" value="1980s" checkbox> Années 80</label>
+                <label><input type="checkbox" name="years" value="1990s" checkbox> Années 90</label>
+                <label><input type="checkbox" name="years" value="2000s" checkbox> Années 2000+</label>
+            </div>
+        </div>
+
+
+        <button id="search-btn">Rechercher</button>
+    </aside>
+
+    <!-- COLONNE DE DROITE : RÉSULTATS AVEC LES FILTRES INTÉGRÉS -->
+    <main class="directory-results">
+        <div class="results-title">Results</div>
+        <div class="celebrity-grid">
+            
+            <!-- Exemple : Ana de Armas (Femme, Caucasien, Années 80) -->
+            <div class="celeb-card" data-gender="femme" data-years="1980s">
+                <img src="LIEN_IMAGE_1" alt="Ana de Armas">
+                <span class="celeb-name">Ana de Armas<br> gallery</span>
+            </div>
+
+            <!-- Exemple : Zendaya (Femme, Métisse/Noir, Années 90) -->
+            <div class="celeb-card" data-gender="femme" data-years="1990s">
+                <img src="LIEN_IMAGE_2" alt="Zendaya">
+                <span class="celeb-name">Zendaya<br>gallery</span>
+            </div>
+
+            <!-- Exemple : Harry Styles (Homme, Caucasien, Années 90) -->
+            <div class="celeb-card" data-gender="homme" data-years="1990s">
+                <img src="LIEN_IMAGE_3" alt="Harry Styles">
+                <span class="celeb-name">Harry Styles<br>gallery</span>
+            </div>
+
+        </div>
+    </main>
+</div>
