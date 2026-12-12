@@ -357,45 +357,31 @@ input[type="checkbox"] {
     border-color: rgba(255, 255, 255, 0.25);
 }
 
-** VERSION MOVIBLE **
-
+/* --- VERSION MOBILE --- */
 @media (max-width: 768px) {
-    .directory-layout,
-    .directory-container,
-    .main-layout {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 20px !important;
-        width: 100% !important;
-        padding: 0 12px !important;
+    .directory-layout {
+        flex-direction: column;
+        gap: 20px;
+        margin: 16px auto;
+        padding: 0 12px;
     }
 
-    .directory-sidebar,
-    .filters-panel,
-    .sidebar {
-        width: 100% !important;
-        max-width: 100% !important;
-        position: static !important;
+    .directory-sidebar {
+        width: 100%;
     }
 
-    .directory-results,
-    .results-panel,
-    .content-area {
-        width: 100% !important;
-        max-width: 100% !important;
+    .directory-results {
+        width: 100%;
     }
 
-    .celebrity-grid,
-    .celeb-grid,
-    .fc-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 46px 12px !important;
-        padding-top: 36px !important;
+    .celebrity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 46px 12px;
+        padding-top: 36px;
     }
 
     .celeb-card {
-        width: 100% !important;
-        min-width: 0 !important;
+        width: 100%;
+        min-width: 0;
     }
 }
