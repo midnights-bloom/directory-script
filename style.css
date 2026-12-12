@@ -225,3 +225,12 @@ input[type="checkbox"] {
     margin: 5px auto; /* espace au-dessus et en dessous de la ligne */
     background: rgba(255, 255, 255, 0.1);
 }
+
+.celeb-tags {
+    white-space: nowrap;
+}
+
+.celeb-tags .unavailable {
+    text-decoration: line-through;
+    opacity: 0.35;
+}
