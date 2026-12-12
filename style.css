@@ -114,8 +114,8 @@ input[type="checkbox"] {
 
 .celebrity-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Passe de 150px à 220px (ou 240px) */
+    gap: 20px;
 }
 
 .celeb-card {
@@ -145,7 +145,5 @@ input[type="checkbox"] {
     font-size: 0.8rem;
     color: #e2d9cc;
     font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.35;
 }
