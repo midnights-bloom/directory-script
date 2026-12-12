@@ -199,12 +199,21 @@ input[type="checkbox"] {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
-.celeb-card .celeb-name .fcname {
+/* 1. Règle pour le sous-texte (avatars ✧ gifs ✧ crackships) */
+.celeb-card .celeb-name {
     display: block;
-    font-family: "Times", serif; /* ou ta police choisie */
+    font-family: "Inter", sans-serif;
     font-size: 0.8rem;
+    color: #b3b3bc;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+/* 2. Règle uniquement pour le nom de la célébrité */
+.celeb-card .celeb-name .fcname {
+    font-family: "Times", "Times New Roman", serif;
+    font-size: 0.95rem; /* ou 0.8rem si tu le veux de la même taille */
     font-weight: 500;
     font-style: italic;
     color: #e2d9cc;
-    line-height: 1.35;
 }
