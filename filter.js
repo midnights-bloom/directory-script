@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // 2. Gestion libre de "all" et des autres cases par groupe
-    ["gender", "years"].forEach(function (groupName) {
+    ["content", "gender", "years"].forEach(function (groupName) {
         const allBox = document.querySelector('input[name="' + groupName + '"][value="all"]');
         const otherBoxes = Array.from(document.querySelectorAll('input[name="' + groupName + '"]:not([value="all"])'));
 
@@ -101,6 +101,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const nameQuery = nameInput ? nameInput.value.toLowerCase().trim() : "";
         const { minAge, maxAge } = updateAgeSlider();
 
+        const contentAll = document.querySelector('input[name="content"][value="all"]');
+        const selectedContent = Array.from(document.querySelectorAll('input[name="content"]:checked'))
+            .map(function (cb) { return cb.value.toLowerCase().trim(); })
+            .filter(function (val) { return val !== "all"; });
+
         const genderAll = document.querySelector('input[name="gender"][value="all"]');
         const selectedGenders = Array.from(document.querySelectorAll('input[name="gender"]:checked'))
             .map(function (cb) { return cb.value.toLowerCase().trim(); })
@@ -111,6 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .map(function (cb) { return cb.value.toLowerCase().trim(); })
             .filter(function (val) { return val !== "all"; });
 
+        const allowAllContent = (contentAll && contentAll.checked) || selectedContent.length === 0;
         const allowAllGenders = (genderAll && genderAll.checked) || selectedGenders.length === 0;
         const allowAllYears = (yearsAll && yearsAll.checked) || selectedYears.length === 0;
 
@@ -121,11 +127,14 @@ document.addEventListener("DOMContentLoaded", function () {
             const cardAge = calculateAge(card.getAttribute("data-dob"));
 
             const matchesName = nameQuery === "" || cardName.startsWith(nameQuery);
+            const matchesContent = allowAllContent || selectedContent.some(function (type) {
+                return (card.getAttribute("data-" + type) || "").toLowerCase() === "true";
+            });
             const matchesGender = allowAllGenders || selectedGenders.includes(cardGender);
             const matchesYears = allowAllYears || selectedYears.includes(cardYears);
             const matchesAge = cardAge === null || (cardAge >= minAge && cardAge <= maxAge);
 
-            card.style.display = (matchesName && matchesGender && matchesYears && matchesAge) ? "" : "none";
+            card.style.display = (matchesName && matchesContent && matchesGender && matchesYears && matchesAge) ? "" : "none";
         });
     }
 
