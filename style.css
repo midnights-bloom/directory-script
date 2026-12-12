@@ -212,7 +212,7 @@ input[type="checkbox"] {
 /* 2. Règle uniquement pour le nom de la célébrité */
 .celeb-card .celeb-name .fcname {
     font-family: "Times", "Times New Roman", serif;
-    font-size: 1.5rem; /* ou 0.8rem si tu le veux de la même taille */
+    font-size: 1.08rem; /* ou 0.8rem si tu le veux de la même taille */
     font-weight: 500;
     font-style: italic;
     color: #e2d9cc;
