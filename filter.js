@@ -70,12 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const rawName = nameEl && nameEl.firstChild ? nameEl.firstChild.textContent : "";
             const cardName = rawName.toLowerCase().trim();
 
-            const matchesName =
-                nameQuery === "" ||
-                cardName.split(/\s+/).some(function (word) {
-                    return word.startsWith(nameQuery);
-                });
-
+            const matchesName = nameQuery === "" || cardName.startsWith(nameQuery);
             const matchesGender = allowAllGenders || selectedGenders.includes(cardGender);
             const matchesYears = allowAllYears || selectedYears.includes(cardYears);
 
