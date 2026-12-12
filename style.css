@@ -357,7 +357,6 @@ input[type="checkbox"] {
     border-color: rgba(255, 255, 255, 0.25);
 }
 
-/* --- VERSION MOBILE --- */
 @media (max-width: 768px) {
     .directory-layout {
         flex-direction: column;
@@ -376,8 +375,14 @@ input[type="checkbox"] {
 
     .celebrity-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 46px 12px;
-        padding-top: 36px;
+        gap: 50px 12px;
+        padding-top: 40px;
+    }
+
+    .celeb-card img {
+        width: 96px;
+        height: 96px;
+        margin-top: -40px;
     }
 
     .celeb-card {
