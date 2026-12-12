@@ -80,6 +80,7 @@ body {
 .directory-sidebar h2 {
     font-family: "Instrument Serif", serif;
     font-style: italic;
+    text-align:center;
     font-size: 1.6rem;
     font-weight: 400;
     color: #e2d9cc;
