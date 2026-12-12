@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const grid = document.querySelector(".celebrity-grid");
     const nameInput = document.getElementById("celeb-name");
     const searchBtn = document.getElementById("search-btn");
+    const resetBtn = document.getElementById("reset-filters");
     const minSlider = document.getElementById("age-min");
     const maxSlider = document.getElementById("age-max");
     const ageDisplay = document.getElementById("age-display");
@@ -143,6 +144,27 @@ document.addEventListener("DOMContentLoaded", function () {
     if (searchBtn) {
         searchBtn.addEventListener("click", function (e) {
             e.preventDefault();
+            filterCelebrities();
+        });
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+            if (nameInput) {
+                nameInput.value = "";
+            }
+
+            document.querySelectorAll('.directory-sidebar input[type="checkbox"]').forEach(function (box) {
+                box.checked = false;
+            });
+
+            if (minSlider) {
+                minSlider.value = minSlider.min || 0;
+            }
+            if (maxSlider) {
+                maxSlider.value = maxSlider.max || 100;
+            }
+
             filterCelebrities();
         });
     }
