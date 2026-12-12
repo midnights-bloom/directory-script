@@ -1,40 +1,32 @@
-*, *::before, *::after {
+* {
     box-sizing: border-box;
 }
 
 body {
-    background-color: transparent;
-    color: #fff;
-    font-family: sans-serif;
     margin: 0;
+    padding: 0;
+    font-family: sans-serif;
 }
 
+/* Conteneur principal élargi pour laisser de l'espace au côté droit */
 .directory-layout {
     display: flex;
-    gap: 30px;
     align-items: flex-start;
-    max-width: 1300px;
-    margin: 30px auto;
-    padding: 0 20px;
+    gap: 32px;
+    width: 95%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px 16px;
 }
 
+/* Colonne de gauche : filtres */
 .directory-sidebar {
-    width: 320px;
+    width: 220px;
     flex-shrink: 0;
-    background: rgba(18, 18, 22, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 20px;
 }
 
 .directory-sidebar h2 {
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: #e2d9cc;
     margin-top: 0;
-    margin-bottom: 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 8px;
 }
 
 .filter-group {
@@ -43,108 +35,79 @@ body {
 
 .filter-group label {
     display: block;
-    font-size: 0.85rem;
-    color: #b3b3bc;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
-.directory-sidebar input[type="text"] {
+.filter-group input[type="text"] {
     width: 100%;
-    padding: 9px 12px;
-    background: #0d0d10;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #fff;
-    border-radius: 5px;
-    font-size: 0.85rem;
-    outline: none;
+    padding: 8px 10px;
 }
 
 .checkbox-grid-col {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    font-size: 0.85rem;
+    gap: 8px;
 }
 
 .checkbox-grid-col label {
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: #cfcfe2;
-    cursor: pointer;
-    font-weight: normal;
+    gap: 6px;
     margin-bottom: 0;
-}
-
-input[type="checkbox"] {
-    accent-color: #6a6380;
-    width: 14px;
-    height: 14px;
     cursor: pointer;
 }
 
 #search-btn {
-    width: 100%;
-    padding: 10px;
-    background: #23232c;
-    color: #e2d9cc;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 5px;
+    padding: 8px 14px;
     cursor: pointer;
-    font-weight: 500;
-    font-size: 0.85rem;
-    margin-top: 5px;
-    transition: background 0.2s;
-}
-#search-btn:hover {
-    background: #2d2d38;
 }
 
+/* Côté droit : résultats des célébrités élargi */
 .directory-results {
     flex: 1;
+    width: 100%;
+    min-width: 0;
 }
 
 .results-title {
-    font-size: 0.9rem;
-    color: #a0a0ab;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
+    font-weight: bold;
 }
 
 .celebrity-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 16px;
+    gap: 18px;
+    width: 100%;
 }
 
 .celeb-card {
-    background: rgba(22, 22, 28, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
-    padding: 8px;
     text-align: center;
-    transition: transform 0.2s ease, border-color 0.2s;
-}
-
-.celeb-card:hover {
-    transform: translateY(-3px);
-    opacity:0.8;
-    border-color: rgba(255, 255, 255, 0.2);
 }
 
 .celeb-card img {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: 5px;
-    margin-bottom: 6px;
+    display: block;
+    border-radius: 4px;
 }
 
-.celeb-card .celeb-name {
+.celeb-name {
     display: block;
-    font-size: 0.8rem;
-    color: #e2d9cc;
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+    .directory-layout {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .directory-sidebar {
+        width: 100%;
+    }
 }
