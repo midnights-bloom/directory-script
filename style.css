@@ -193,7 +193,7 @@ input[type="checkbox"] {
     height: 110px;
     margin: -45px auto 8px auto;
     border-radius: 50%;
-    border: 4px solid #e2d9cc;
+    border: 4px solid #b8b8c2;
     object-fit: cover;
     object-position: center top;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
