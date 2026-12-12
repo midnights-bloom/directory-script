@@ -227,10 +227,12 @@ input[type="checkbox"] {
 }
 
 .celeb-tags {
-    white-space: nowrap;
+    display: block;
+    margin: 0;
 }
 
 .celeb-tags .unavailable {
+    display: inline;
     text-decoration: line-through;
     opacity: 0.35;
 }
