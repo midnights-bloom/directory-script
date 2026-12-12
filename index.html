@@ -31,13 +31,26 @@
             </div>
 
             <div class="filter-group">
-                <label>Age :</label>
+                <label>Decade :</label>
                 <div class="checkbox-grid-col">
                     <label><input type="checkbox" name="years" value="all">All</label>
                     <label><input type="checkbox" name="years" value="1970s">1970's</label>
                     <label><input type="checkbox" name="years" value="1980s">1980's</label>
                     <label><input type="checkbox" name="years" value="1990s">1990's</label>
                     <label><input type="checkbox" name="years" value="2000s">2000's</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="age-header">
+                    <label>Age :</label>
+                    <span id="age-display">18 – 70</span>
+                </div>
+                <div class="range-slider">
+                    <div class="slider-track"></div>
+                    <div class="slider-range" id="slider-range"></div>
+                    <input type="range" id="age-min" min="18" max="70" value="18" aria-label="Âge minimum">
+                    <input type="range" id="age-max" min="18" max="70" value="70" aria-label="Âge maximum">
                 </div>
             </div>
 
@@ -48,19 +61,17 @@
             <div class="results-title">Results</div>
             <div class="celebrity-grid">
                 
-    <div class="celeb-card" data-gender="female" data-years="1980s"><img src="https://64.media.tumblr.com/2be93aeb152a54f34258ab1fb0f1707f/85b87dcd332822ea-dc/s1280x1920/1fddec72c56397ad871ee273508374b5d191efd5.png">
-    <span class="celeb-name"><span class="fcname">Amanda Seyfried</span><span class="fc-divider"></span><span class="celeb-tags"><a href="https://midnights-bloom.tumblr.com/tagged/amanda%20seyfried%20avatars" target="_blank">avatars</a> ✧ <span class="unavailable">gifs</span> ✧ <span class="unavailable">crackships</span></span></span></div>
+                <div class="celeb-card" data-gender="female" data-years="1980s" data-dob="1985-12-03"><img src="https://64.media.tumblr.com/2be93aeb152a54f34258ab1fb0f1707f/85b87dcd332822ea-dc/s1280x1920/1fddec72c56397ad871ee273508374b5d191efd5.png">
+                <span class="celeb-name"><span class="fcname">Amanda Seyfried</span><span class="fc-divider"></span><span class="celeb-tags"><a href="https://midnights-bloom.tumblr.com/tagged/amanda%20seyfried%20avatars" target="_blank">avatars</a> ✧ <span class="unavailable">gifs</span> ✧ <span class="unavailable">crackships</span></span></span></div>
 
-    <div class="celeb-card" data-gender="male" data-years="1990s"><img src="https://64.media.tumblr.com/9691dd006e1a9c0de45ca030dcf40e4c/d0aea93f4a50af08-c5/s1280x1920/3810e6b83cf16ef5f59deae43b49a75b5f46cbba.png">
-    <span class="celeb-name"><span class="fcname">Harry Styles</span><span class="fc-divider"></span>avatars ✧ gifs ✧ crackships</span></div>
+                <div class="celeb-card" data-gender="male" data-years="1990s" data-dob="1994-02-01"><img src="https://64.media.tumblr.com/9691dd006e1a9c0de45ca030dcf40e4c/d0aea93f4a50af08-c5/s1280x1920/3810e6b83cf16ef5f59deae43b49a75b5f46cbba.png">
+                <span class="celeb-name"><span class="fcname">Harry Styles</span><span class="fc-divider"></span>avatars ✧ gifs ✧ crackships</span></div>
 
-    <div class="celeb-card" data-gender="female" data-years="1970s"><img src="https://64.media.tumblr.com/96876ead14f411c30b528aae6fa2bed2/47732ee4f821cf30-e7/s1280x1920/9f71843703d2356f720da62b24b2c394098c5f18.gif">
-    <span class="celeb-name"><span class="fcname">Sarah Michelle Gellar</span><span class="fc-divider"></span>avatars ✧ gifs ✧ crackships</span></div>
+                <div class="celeb-card" data-gender="female" data-years="1970s" data-dob="1977-04-14"><img src="https://64.media.tumblr.com/96876ead14f411c30b528aae6fa2bed2/47732ee4f821cf30-e7/s1280x1920/9f71843703d2356f720da62b24b2c394098c5f18.gif">
+                <span class="celeb-name"><span class="fcname">Sarah Michelle Gellar</span><span class="fc-divider"></span>avatars ✧ gifs ✧ crackships</span></div>
 
-    <div class="celeb-card" data-gender="female" data-years="1980s"><img src="https://64.media.tumblr.com/82201ba46128e31d905e5cbe63f04484/59af1b526e84e93f-ec/s1280x1920/c6ad2ae98c388b46fc39cf7ddb059a1e290dbabb.png">
-    <span class="celeb-name"><span class="fcname">Taylor Swift</span><span class="fc-divider"></span>avatars ✧ gifs ✧ crackships</span></div>
-
-        
+                <div class="celeb-card" data-gender="female" data-years="1980s" data-dob="1989-12-13"><img src="https://64.media.tumblr.com/82201ba46128e31d905e5cbe63f04484/59af1b526e84e93f-ec/s1280x1920/c6ad2ae98c388b46fc39cf7ddb059a1e290dbabb.png">
+                <span class="celeb-name"><span class="fcname">Taylor Swift</span><span class="fc-divider"></span>avatars ✧ gifs ✧ crackships</span></div>
 
             </div>
         </main>
