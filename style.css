@@ -217,3 +217,11 @@ input[type="checkbox"] {
     font-style: italic;
     color: #e2d9cc;
 }
+
+.celeb-card .fc-divider {
+    display: block;
+    width: 60%; /* ajuste la largeur de la ligne (ex: 40% à 80%) */
+    height: 1px;
+    margin: 5px auto; /* espace au-dessus et en dessous de la ligne */
+    background: rgba(255, 255, 255, 0.1);
+}
