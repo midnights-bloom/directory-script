@@ -199,10 +199,12 @@ input[type="checkbox"] {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
-.celeb-card .celeb-name {
+.celeb-card .celeb-name .fcname {
     display: block;
+    font-family: "Times", serif; /* ou ta police choisie */
     font-size: 0.8rem;
-    color: #e2d9cc;
     font-weight: 500;
+    font-style: italic;
+    color: #e2d9cc;
     line-height: 1.35;
 }
