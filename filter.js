@@ -2,16 +2,66 @@ document.addEventListener("DOMContentLoaded", function () {
     const grid = document.querySelector(".celebrity-grid");
     const nameInput = document.getElementById("celeb-name");
     const searchBtn = document.getElementById("search-btn");
+    const minSlider = document.getElementById("age-min");
+    const maxSlider = document.getElementById("age-max");
+    const ageDisplay = document.getElementById("age-display");
+    const sliderRange = document.getElementById("slider-range");
 
     if (!grid) return;
+
+    function getCardName(card) {
+        const fcNameEl = card.querySelector(".fcname");
+        if (fcNameEl) return fcNameEl.textContent.trim();
+        const nameEl = card.querySelector(".celeb-name");
+        return (nameEl && nameEl.firstChild ? nameEl.firstChild.textContent : "").trim();
+    }
+
+    function calculateAge(dobString) {
+        if (!dobString) return null;
+        const dob = new Date(dobString + "T00:00:00");
+        if (Number.isNaN(dob.getTime())) return null;
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        const monthDiff = today.getMonth() - dob.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+            age--;
+        }
+        return age;
+    }
+
+    function updateAgeSlider() {
+        if (!minSlider || !maxSlider) {
+            return { minAge: 0, maxAge: 999 };
+        }
+
+        const minBound = parseInt(minSlider.min, 10);
+        const maxBound = parseInt(minSlider.max, 10);
+        let minVal = parseInt(minSlider.value, 10);
+        let maxVal = parseInt(maxSlider.value, 10);
+
+        if (minVal > maxVal) {
+            [minVal, maxVal] = [maxVal, minVal];
+        }
+
+        if (sliderRange) {
+            const leftPercent = ((minVal - minBound) / (maxBound - minBound)) * 100;
+            const rightPercent = ((maxVal - minBound) / (maxBound - minBound)) * 100;
+            sliderRange.style.left = leftPercent + "%";
+            sliderRange.style.width = (rightPercent - leftPercent) + "%";
+        }
+
+        if (ageDisplay) {
+            ageDisplay.textContent = minVal + " – " + maxVal;
+        }
+
+        return { minAge: minVal, maxAge: maxVal };
+    }
 
     // 1. Tri alphabétique automatique au chargement
     const cardsArray = Array.from(grid.querySelectorAll(".celeb-card"));
     cardsArray.sort(function (a, b) {
-        const nameAEl = a.querySelector(".celeb-name");
-        const nameBEl = b.querySelector(".celeb-name");
-        const nameA = (a.getAttribute("data-sort-name") || (nameAEl && nameAEl.firstChild ? nameAEl.firstChild.textContent : "")).trim();
-        const nameB = (b.getAttribute("data-sort-name") || (nameBEl && nameBEl.firstChild ? nameBEl.firstChild.textContent : "")).trim();
+        const nameA = (a.getAttribute("data-sort-name") || getCardName(a)).trim();
+        const nameB = (b.getAttribute("data-sort-name") || getCardName(b)).trim();
         return nameA.localeCompare(nameB, "fr", { sensitivity: "base" });
     });
     cardsArray.forEach(function (card) {
@@ -48,6 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function filterCelebrities() {
         const cards = Array.from(grid.querySelectorAll(".celeb-card"));
         const nameQuery = nameInput ? nameInput.value.toLowerCase().trim() : "";
+        const { minAge, maxAge } = updateAgeSlider();
 
         const genderAll = document.querySelector('input[name="gender"][value="all"]');
         const selectedGenders = Array.from(document.querySelectorAll('input[name="gender"]:checked'))
@@ -65,21 +116,28 @@ document.addEventListener("DOMContentLoaded", function () {
         cards.forEach(function (card) {
             const cardGender = (card.getAttribute("data-gender") || "").toLowerCase().trim();
             const cardYears = (card.getAttribute("data-years") || "").toLowerCase().trim();
-
-            const nameEl = card.querySelector(".celeb-name");
-            const rawName = nameEl && nameEl.firstChild ? nameEl.firstChild.textContent : "";
-            const cardName = rawName.toLowerCase().trim();
+            const cardName = getCardName(card).toLowerCase();
+            const cardAge = calculateAge(card.getAttribute("data-dob"));
 
             const matchesName = nameQuery === "" || cardName.startsWith(nameQuery);
             const matchesGender = allowAllGenders || selectedGenders.includes(cardGender);
             const matchesYears = allowAllYears || selectedYears.includes(cardYears);
+            const matchesAge = cardAge === null || (cardAge >= minAge && cardAge <= maxAge);
 
-            card.style.display = (matchesName && matchesGender && matchesYears) ? "" : "none";
+            card.style.display = (matchesName && matchesGender && matchesYears && matchesAge) ? "" : "none";
         });
     }
 
     if (nameInput) {
         nameInput.addEventListener("input", filterCelebrities);
+    }
+
+    if (minSlider) {
+        minSlider.addEventListener("input", filterCelebrities);
+    }
+
+    if (maxSlider) {
+        maxSlider.addEventListener("input", filterCelebrities);
     }
 
     if (searchBtn) {
