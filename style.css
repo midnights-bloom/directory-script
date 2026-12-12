@@ -132,11 +132,11 @@ input[type="checkbox"] {
     border-color: rgba(255, 255, 255, 0.2);
 }
 
-celeb-card img {
+.celeb-card img {
+    display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    transform: scale(1.06); /* Ajuste entre 1.03 et 1.12 selon ce qu'il faut rogner */
     border-radius: 5px;
     margin-bottom: 8px;
 }
