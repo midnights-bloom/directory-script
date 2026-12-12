@@ -1,113 +1,27 @@
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    font-family: sans-serif;
-}
-
-/* Conteneur principal élargi pour laisser de l'espace au côté droit */
 .directory-layout {
     display: flex;
     align-items: flex-start;
-    gap: 32px;
-    width: 95%;
-    max-width: 1500px;
+    gap: 28px;
+    width: 96%;
+    max-width: 1600px; /* Augmente pour étendre davantage le côté droit */
     margin: 0 auto;
-    padding: 24px 16px;
+    padding: 20px;
 }
 
-/* Colonne de gauche : filtres */
 .directory-sidebar {
-    width: 220px;
+    width: 240px;
     flex-shrink: 0;
 }
 
-.directory-sidebar h2 {
-    margin-top: 0;
-}
-
-.filter-group {
-    margin-bottom: 18px;
-}
-
-.filter-group label {
-    display: block;
-    margin-bottom: 6px;
-}
-
-.filter-group input[type="text"] {
-    width: 100%;
-    padding: 8px 10px;
-}
-
-.checkbox-grid-col {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.checkbox-grid-col label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 0;
-    cursor: pointer;
-}
-
-#search-btn {
-    padding: 8px 14px;
-    cursor: pointer;
-}
-
-/* Côté droit : résultats des célébrités élargi */
 .directory-results {
-    flex: 1;
+    flex: 1;       /* Prend tout l'espace restant à droite */
     width: 100%;
-    min-width: 0;
-}
-
-.results-title {
-    margin-bottom: 16px;
-    font-weight: bold;
+    min-width: 0;  /* Empêche la grille de faire déborder le conteneur */
 }
 
 .celebrity-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* Plus de colonnes ou cartes plus larges */
     gap: 18px;
     width: 100%;
-}
-
-.celeb-card {
-    text-align: center;
-}
-
-.celeb-card img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    display: block;
-    border-radius: 4px;
-}
-
-.celeb-name {
-    display: block;
-    margin-top: 6px;
-    font-size: 0.85rem;
-    line-height: 1.3;
-}
-
-/* Responsive mobile */
-@media (max-width: 768px) {
-    .directory-layout {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .directory-sidebar {
-        width: 100%;
-    }
 }
