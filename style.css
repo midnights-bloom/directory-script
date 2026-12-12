@@ -172,14 +172,12 @@ input[type="checkbox"] {
 }
 
 .celeb-card img {
-    display: block;
     width: 100%;
-    max-width: 114px;
-    margin: 0 auto 6px auto;
     aspect-ratio: 1 / 1;
     border: 1px solid black;
     object-fit: cover;
     border-radius: 5px;
+    margin-bottom: 6px;
 }
 
 .celeb-card .celeb-name {
