@@ -167,7 +167,7 @@ input[type="checkbox"] {
 }
 
 .celeb-card:hover {
-    transform: translateY(-3px);
+    opacity:0.8;
     border-color: rgba(255, 255, 255, 0.2);
 }
 
