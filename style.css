@@ -1,11 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-
-@font-face {
-    font-family: "Instrument Serif";
-    src: url("./Fonts/InstrumentSerif-Italic.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
-}
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 *, *::before, *::after {
     box-sizing: border-box;
@@ -92,9 +85,11 @@ h2 {
 }
 
 .directory-sidebar h2 {
-    font-size: 1.1rem;
-    font-weight: 500;
+    font-family: "Instrument Serif", serif;
+    font-size: 1.6rem;
+    font-weight: 400;
     color: #e2d9cc;
+    text-transform: uppercase;
     margin-top: 0;
     margin-bottom: 18px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
