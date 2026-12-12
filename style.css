@@ -112,7 +112,7 @@ input[type="checkbox"] {
 
 .celebrity-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 16px;
 }
 
@@ -127,6 +127,7 @@ input[type="checkbox"] {
 
 .celeb-card:hover {
     transform: translateY(-3px);
+    opacity:0.8;
     border-color: rgba(255, 255, 255, 0.2);
 }
 
