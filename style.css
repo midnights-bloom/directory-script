@@ -237,7 +237,7 @@ input[type="checkbox"] {
 
 .celeb-tags a, .celeb-tags a:visited {
     color: #b3b3bc;
-    text-decoration: none;
+    text-decoration: none !important;
     transition: color 0.2s ease, opacity 0.2s ease, text-shadow 0.2s ease;
 }
 
