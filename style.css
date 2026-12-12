@@ -21,8 +21,8 @@ body {
 .directory-sidebar {
     width: 320px;
     flex-shrink: 0;
-    background: rgba(18, 18, 22, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--bg2);
+    border: 1px solid var(--bg3);
     border-radius: 10px;
     padding: 20px;
 }
@@ -160,8 +160,8 @@ input[type="checkbox"] {
 }
 
 .celeb-card {
-    background: rgba(22, 22, 28, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--bg2);
+    border: 1px solid var(--bg3);
     border-radius: 8px;
     padding: 0 8px 12px 8px;
     text-align: center;
