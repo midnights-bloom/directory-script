@@ -9,6 +9,14 @@ body {
     margin: 0;
 }
 
+:root {
+    --bg1: #141419;
+    --bg2: #1d1d29;
+    --bg3: #3a3a55;
+    --bg4: #616a75;
+    --tx1: #d2d1c1;
+}
+
 .directory-layout {
     display: flex;
     gap: 30px;
