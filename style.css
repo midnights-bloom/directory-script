@@ -174,6 +174,7 @@ input[type="checkbox"] {
 .celeb-card img {
     width: 100%;
     aspect-ratio: 1 / 1;
+    border: 1px solid black;
     object-fit: cover;
     border-radius: 5px;
     margin-bottom: 6px;
