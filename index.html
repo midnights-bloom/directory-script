@@ -16,31 +16,32 @@
             <h2>Directory</h2>
             
             <div class="filter-group">
-                <label for="celeb-name">Nom</label>
-                <input type="text" id="celeb-name" placeholder="Nom de la célébrité">
+                <label for="celeb-name">Search</label>
+                <input type="text" id="celeb-name" placeholder="Celebrity name">
             </div>
 
             <div class="filter-group">
-                <label>Genre :</label>
+                <label>Gender :</label>
                 <div class="checkbox-grid-col" style="flex-direction: row; flex-wrap: wrap; gap: 10px 15px;">
-                    <label><input type="checkbox" name="gender" value="homme"> Homme</label>
-                    <label><input type="checkbox" name="gender" value="femme"> Femme</label>
-                    <label><input type="checkbox" name="gender" value="non-binaire"> Non binaire</label>
-                    <label><input type="checkbox" name="gender" value="transgenre"> Transgenre</label>
+                    <label><input type="checkbox" name="gender" value="all">All</label>
+                    <label><input type="checkbox" name="gender" value="male">Male</label>
+                    <label><input type="checkbox" name="gender" value="female">Female</label>
+                    <label><input type="checkbox" name="gender" value="non-binary">Non-Binary</label>
                 </div>
             </div>
 
             <div class="filter-group">
-                <label>Années (Génération / Naissance) :</label>
+                <label>Age :</label>
                 <div class="checkbox-grid-col">
-                    <label><input type="checkbox" name="years" value="1970s">70's</label>
-                    <label><input type="checkbox" name="years" value="1980s">80's</label>
-                    <label><input type="checkbox" name="years" value="1990s">90's</label>
-                    <label><input type="checkbox" name="years" value="2000s">00's</label>
+                    <label><input type="checkbox" name="years" value="all">all</label>
+                    <label><input type="checkbox" name="years" value="1970s">1970's</label>
+                    <label><input type="checkbox" name="years" value="1980s">1980's</label>
+                    <label><input type="checkbox" name="years" value="1990s">1990's</label>
+                    <label><input type="checkbox" name="years" value="2000s">2000's</label>
                 </div>
             </div>
 
-            <button id="search-btn">Rechercher</button>
+            <button id="search-btn">Search</button>
         </aside>
 
         <!-- COLONNE DE DROITE : RÉSULTATS -->
