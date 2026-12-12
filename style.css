@@ -331,3 +331,28 @@ input[type="checkbox"] {
     transform: scale(1.15);
     border-color: #ffffff;
 }
+
+/* --- BOUTON RESET --- */
+.filter-actions {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    color: #b3b3bc;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.reset-btn:hover {
+    background: #2d2d38;
+    color: #e2d9cc;
+    border-color: rgba(255, 255, 255, 0.25);
+}
