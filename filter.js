@@ -1,95 +1,94 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const grid = document.querySelector('.celebrity-grid');
-    const nameInput = document.getElementById('celeb-name');
-    const searchBtn = document.getElementById('search-btn');
+    const grid = document.querySelector(".celebrity-grid");
+    const nameInput = document.getElementById("celeb-name");
+    const searchBtn = document.getElementById("search-btn");
 
     if (!grid) return;
 
-    // 1. Tri alphabétique automatique des cartes au chargement
-    const cardsArray = Array.from(grid.querySelectorAll('.celeb-card'));
-
+    // 1. Tri alphabétique automatique au chargement
+    const cardsArray = Array.from(grid.querySelectorAll(".celeb-card"));
     cardsArray.sort(function (a, b) {
-        const nameA = (a.getAttribute('data-sort-name') || a.querySelector('.celeb-name').textContent.split('\n')[0])
-            .replace(/gallery/i, '')
-            .trim();
-        const nameB = (b.getAttribute('data-sort-name') || b.querySelector('.celeb-name').textContent.split('\n')[0])
-            .replace(/gallery/i, '')
-            .trim();
-
-        return nameA.localeCompare(nameB, 'fr', { sensitivity: 'base' });
+        const nameAEl = a.querySelector(".celeb-name");
+        const nameBEl = b.querySelector(".celeb-name");
+        const nameA = (a.getAttribute("data-sort-name") || (nameAEl && nameAEl.firstChild ? nameAEl.firstChild.textContent : "")).trim();
+        const nameB = (b.getAttribute("data-sort-name") || (nameBEl && nameBEl.firstChild ? nameBEl.firstChild.textContent : "")).trim();
+        return nameA.localeCompare(nameB, "fr", { sensitivity: "base" });
+    });
+    cardsArray.forEach(function (card) {
+        grid.appendChild(card);
     });
 
-    cardsArray.forEach(card => grid.appendChild(card));
-
     // 2. Gestion libre de "all" et des autres cases par groupe
-    function setupAllToggle(groupName) {
-        const groupCheckboxes = Array.from(document.querySelectorAll('input[name="' + groupName + '"]'));
-        const allCheckbox = groupCheckboxes.find(cb => cb.value === 'all');
-        const specificCheckboxes = groupCheckboxes.filter(cb => cb.value !== 'all');
+    ["gender", "years"].forEach(function (groupName) {
+        const allBox = document.querySelector('input[name="' + groupName + '"][value="all"]');
+        const otherBoxes = Array.from(document.querySelectorAll('input[name="' + groupName + '"]:not([value="all"])'));
 
-        if (!allCheckbox) return;
+        if (allBox) {
+            allBox.addEventListener("change", function () {
+                if (allBox.checked) {
+                    otherBoxes.forEach(function (box) {
+                        box.checked = false;
+                    });
+                }
+                filterCelebrities();
+            });
+        }
 
-        allCheckbox.addEventListener('change', function () {
-            if (allCheckbox.checked) {
-                specificCheckboxes.forEach(cb => {
-                    cb.checked = false;
-                });
-            }
-            filterCelebrities();
-        });
-
-        specificCheckboxes.forEach(cb => {
-            cb.addEventListener('change', function () {
-                if (cb.checked) {
-                    allCheckbox.checked = false;
+        otherBoxes.forEach(function (box) {
+            box.addEventListener("change", function () {
+                if (box.checked && allBox) {
+                    allBox.checked = false;
                 }
                 filterCelebrities();
             });
         });
-    }
+    });
 
-    // 3. Filtrage des cartes
+    // 3. Filtrage
     function filterCelebrities() {
-        const cards = grid.querySelectorAll('.celeb-card');
+        const cards = Array.from(grid.querySelectorAll(".celeb-card"));
         const nameQuery = nameInput ? nameInput.value.toLowerCase().trim() : "";
 
-        const allGenderEl = document.querySelector('input[name="gender"][value="all"]');
-        const allGenderChecked = allGenderEl ? allGenderEl.checked : false;
-
+        const genderAll = document.querySelector('input[name="gender"][value="all"]');
         const selectedGenders = Array.from(document.querySelectorAll('input[name="gender"]:checked'))
-            .map(cb => cb.value.toLowerCase())
-            .filter(val => val !== 'all');
+            .map(function (cb) { return cb.value.toLowerCase().trim(); })
+            .filter(function (val) { return val !== "all"; });
 
-        const allYearsEl = document.querySelector('input[name="years"][value="all"]');
-        const allYearsChecked = allYearsEl ? allYearsEl.checked : false;
-
+        const yearsAll = document.querySelector('input[name="years"][value="all"]');
         const selectedYears = Array.from(document.querySelectorAll('input[name="years"]:checked'))
-            .map(cb => cb.value.toLowerCase())
-            .filter(val => val !== 'all');
+            .map(function (cb) { return cb.value.toLowerCase().trim(); })
+            .filter(function (val) { return val !== "all"; });
 
-        cards.forEach(card => {
-            const cardGender = (card.getAttribute('data-gender') || '').toLowerCase().trim();
-            const cardYears = (card.getAttribute('data-years') || '').toLowerCase().trim();
-            const cardNameEl = card.querySelector('.celeb-name');
-            const cardName = cardNameEl ? cardNameEl.textContent.toLowerCase() : "";
+        const allowAllGenders = (genderAll && genderAll.checked) || selectedGenders.length === 0;
+        const allowAllYears = (yearsAll && yearsAll.checked) || selectedYears.length === 0;
 
-            const matchesName = nameQuery === "" || cardName.includes(nameQuery);
-            const matchesGender = allGenderChecked || selectedGenders.length === 0 || selectedGenders.includes(cardGender);
-            const matchesYears = allYearsChecked || selectedYears.length === 0 || selectedYears.includes(cardYears);
+        cards.forEach(function (card) {
+            const cardGender = (card.getAttribute("data-gender") || "").toLowerCase().trim();
+            const cardYears = (card.getAttribute("data-years") || "").toLowerCase().trim();
 
-            card.style.display = (matchesName && matchesGender && matchesYears) ? '' : 'none';
+            const nameEl = card.querySelector(".celeb-name");
+            const rawName = nameEl && nameEl.firstChild ? nameEl.firstChild.textContent : "";
+            const cardName = rawName.toLowerCase().trim();
+
+            const matchesName =
+                nameQuery === "" ||
+                cardName.split(/\s+/).some(function (word) {
+                    return word.startsWith(nameQuery);
+                });
+
+            const matchesGender = allowAllGenders || selectedGenders.includes(cardGender);
+            const matchesYears = allowAllYears || selectedYears.includes(cardYears);
+
+            card.style.display = (matchesName && matchesGender && matchesYears) ? "" : "none";
         });
     }
 
-    setupAllToggle('gender');
-    setupAllToggle('years');
-
     if (nameInput) {
-        nameInput.addEventListener('input', filterCelebrities);
+        nameInput.addEventListener("input", filterCelebrities);
     }
 
     if (searchBtn) {
-        searchBtn.addEventListener('click', function (e) {
+        searchBtn.addEventListener("click", function (e) {
             e.preventDefault();
             filterCelebrities();
         });
