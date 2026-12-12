@@ -19,13 +19,6 @@ body {
     --tx1: #d2d1c1;
 }
 
-h2 {
-    font-family: "Instrument Serif", sans-serif;
-    font-size: 25px;
-    text-align:center;
-    text-transform: uppercase;
-}
-
 .directory-layout {
     display: flex;
     gap: 30px;
@@ -86,6 +79,7 @@ h2 {
 
 .directory-sidebar h2 {
     font-family: "Instrument Serif", serif;
+    font-style: italic;
     font-size: 1.6rem;
     font-weight: 400;
     color: #e2d9cc;
