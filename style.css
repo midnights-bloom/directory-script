@@ -153,7 +153,7 @@ input[type="checkbox"] {
 
 .celebrity-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
     gap: 16px;
 }
 
@@ -167,17 +167,19 @@ input[type="checkbox"] {
 }
 
 .celeb-card:hover {
-    opacity:0.8;
+    opacity: 0.8;
     border-color: rgba(255, 255, 255, 0.2);
 }
 
 .celeb-card img {
+    display: block;
     width: 100%;
+    max-width: 114px;
+    margin: 0 auto 6px auto;
     aspect-ratio: 1 / 1;
     border: 1px solid black;
     object-fit: cover;
     border-radius: 5px;
-    margin-bottom: 6px;
 }
 
 .celeb-card .celeb-name {
@@ -185,7 +187,5 @@ input[type="checkbox"] {
     font-size: 0.8rem;
     color: #e2d9cc;
     font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.35;
 }
