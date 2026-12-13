@@ -224,14 +224,6 @@ body {
     background: rgba(255, 255, 255, 0.1);
 }
 
-.fcname.deceased::after {
-    content: " †";
-    font-style: normal;
-    font-size: 0.85em;
-    opacity: 0.75;
-    margin-left: 2px;
-}
-
 .celeb-tags {
     display: block;
     margin: 0;
