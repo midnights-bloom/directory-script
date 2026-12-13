@@ -228,9 +228,12 @@ body {
     content: " †";
     position: relative;
     top: -0.35em;
+    vertical-align: super;
+    line-height: 0;
     font-style: normal;
-    opacity: 0.75;
     font-size: 0.8em;
+    opacity: 0.75;
+    margin-left: 2px;
 }
 
 .celeb-tags {
