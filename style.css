@@ -227,7 +227,7 @@ body {
 .fcname.deceased::after {
     content: " †";
     position: relative;
-    top: -0.20em;
+    top: -0.15em;
     vertical-align: super;
     line-height: 0;
     font-style: normal;
