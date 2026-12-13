@@ -216,6 +216,14 @@ body {
     color: #e2d9cc;
 }
 
+.fcname.deceased::after {
+    content: " †";
+    font-style: normal;
+    font-size: 0.85em;
+    opacity: 0.75;
+    margin-left: 2px;
+}
+
 .celeb-card .fc-divider {
     display: block;
     width: 60%;
