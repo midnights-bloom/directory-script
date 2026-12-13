@@ -116,16 +116,15 @@ body {
 .checkbox-grid-col {
     display: flex;
     flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 4px;
-    font-size: 0.72rem;
+    flex-wrap: wrap;
+    gap: 10px 8px;
+    font-size: 0.8rem;
 }
 
 .checkbox-grid-col label {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 5px;
     color: #cfcfe2;
     cursor: pointer;
     font-weight: normal;
@@ -134,9 +133,8 @@ body {
 }
 
 .checkbox-grid-col input[type="checkbox"] {
-    width: 12px;
-    height: 12px;
-    margin: 0;
+    width: 14px;
+    height: 14px;
 }
 
 #search-btn {
