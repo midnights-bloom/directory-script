@@ -395,4 +395,12 @@ body {
         width: 100%;
         min-width: 0;
     }
+
+    .celeb-card .celeb-name .fcname {
+        font-size: 0.92rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
 }
