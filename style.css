@@ -137,6 +137,12 @@ body {
     height: 14px;
 }
 
+.checkbox-grid-col.years-grid {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 10px 8px;
+}
+
 #search-btn {
     width: 100%;
     padding: 10px;
