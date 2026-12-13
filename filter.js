@@ -17,14 +17,22 @@ document.addEventListener("DOMContentLoaded", function () {
         return (nameEl && nameEl.firstChild ? nameEl.firstChild.textContent : "").trim();
     }
 
-    function calculateAge(dobString) {
+    function calculateAge(dobString, dodString) {
         if (!dobString) return null;
         const dob = new Date(dobString + "T00:00:00");
         if (Number.isNaN(dob.getTime())) return null;
-        const today = new Date();
-        let age = today.getFullYear() - dob.getFullYear();
-        const monthDiff = today.getMonth() - dob.getMonth();
-        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+
+        let endDate = new Date();
+        if (dodString) {
+            const dod = new Date(dodString + "T00:00:00");
+            if (!Number.isNaN(dod.getTime())) {
+                endDate = dod;
+            }
+        }
+
+        let age = endDate.getFullYear() - dob.getFullYear();
+        const monthDiff = endDate.getMonth() - dob.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && endDate.getDate() < dob.getDate())) {
             age--;
         }
         return age;
@@ -124,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const cardGender = (card.getAttribute("data-gender") || "").toLowerCase().trim();
             const cardYears = (card.getAttribute("data-years") || "").toLowerCase().trim();
             const cardName = getCardName(card).toLowerCase();
-            const cardAge = calculateAge(card.getAttribute("data-dob"));
+            const cardAge = calculateAge(card.getAttribute("data-dob"), card.getAttribute("data-dod"));
 
             const matchesName = nameQuery === "" || cardName.startsWith(nameQuery);
             const matchesContent = allowAllContent || selectedContent.some(function (type) {
