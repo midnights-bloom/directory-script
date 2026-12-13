@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const maxSlider = document.getElementById("age-max");
     const ageDisplay = document.getElementById("age-display");
     const sliderRange = document.getElementById("slider-range");
+    const rangeSliderEl = document.querySelector(".range-slider");
 
     if (!grid) return;
 
@@ -156,6 +157,46 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (maxSlider) {
         maxSlider.addEventListener("input", filterCelebrities);
+    }
+
+    if (rangeSliderEl && minSlider && maxSlider) {
+        rangeSliderEl.addEventListener("click", function (e) {
+            const rect = rangeSliderEl.getBoundingClientRect();
+            if (rect.width === 0) return;
+
+            const minBound = parseInt(minSlider.min, 10);
+            const maxBound = parseInt(minSlider.max, 10);
+            const step = parseInt(minSlider.step, 10) || 1;
+
+            const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+            const rawValue = minBound + ratio * (maxBound - minBound);
+            const clickedValue = Math.min(
+                Math.max(Math.round(rawValue / step) * step, minBound),
+                maxBound
+            );
+
+            const currentMin = parseInt(minSlider.value, 10);
+            const currentMax = parseInt(maxSlider.value, 10);
+
+            const distToMin = Math.abs(clickedValue - currentMin);
+            const distToMax = Math.abs(clickedValue - currentMax);
+
+            if (distToMin < distToMax) {
+                minSlider.value = clickedValue;
+                minSlider.dispatchEvent(new Event("input", { bubbles: true }));
+            } else if (distToMax < distToMin) {
+                maxSlider.value = clickedValue;
+                maxSlider.dispatchEvent(new Event("input", { bubbles: true }));
+            } else {
+                if (clickedValue <= currentMin) {
+                    minSlider.value = clickedValue;
+                    minSlider.dispatchEvent(new Event("input", { bubbles: true }));
+                } else {
+                    maxSlider.value = clickedValue;
+                    maxSlider.dispatchEvent(new Event("input", { bubbles: true }));
+                }
+            }
+        });
     }
 
     if (searchBtn) {
